@@ -1,0 +1,8 @@
+# Dipakai bila aplikasi diletakkan di subfolder (mis. htdocs/ewarung) atau hosting
+# yang DocumentRoot-nya tidak bisa diarahkan ke public/. Semua request diteruskan ke public/,
+# sehingga folder app/, config/, database/ tidak bisa diakses dari browser.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>

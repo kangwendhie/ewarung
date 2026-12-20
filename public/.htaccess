@@ -1,0 +1,26 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+
+# Batas upload gambar produk
+<IfModule mod_php.c>
+    php_value upload_max_filesize 4M
+    php_value post_max_size 8M
+</IfModule>

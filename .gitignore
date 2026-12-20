@@ -1,0 +1,7 @@
+/config/config.php
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/.gitkeep
+/vendor/
+.DS_Store
+*.log
